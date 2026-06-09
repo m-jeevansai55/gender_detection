@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gender Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Gender Detection App</h1>
+        <p>Enter a first name and the app will predict whether the name is most likely Male or Female.</p>
+
+        <form action="{{ url_for('predict') }}" method="POST">
+            <input type="text" name="name" placeholder="Enter Name" required>
+            <button type="submit">Predict Gender</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                <strong>{{ name }}</strong> is predicted as <strong>{{ prediction }}</strong>.
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
